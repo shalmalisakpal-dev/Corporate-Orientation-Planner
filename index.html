@@ -568,5 +568,141 @@ months.push(newMonth(2026,5));
 months.push(newMonth(2026,6));
 render();
 </script>
+  <!-- 1. Firebase System Libraries -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+
+<script>
+  // 2. PASTE YOUR CONFIGURATION KEYS HERE:
+  // Replace the placeholder values below with the actual keys you copied from Firebase in Step 4.
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_://firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT_://firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_://appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  // Connect to your live database
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+
+  // 3. SET YOUR SECRET EDITOR PASSWORD HERE
+  // Change "Secret123" to the actual password you want your 1-2 editors to type.
+  const SECRET_PASSWORD = "Secret123"; 
+
+  // Ask the user if they are an editor or a viewer
+  let canEdit = false;
+  const choice = confirm("Do you want to edit this planner? (Click Cancel for View-Only mode)");
+  
+  if (choice === true) {
+    const passwordAttempt = prompt("Enter the secret password to enable editing:");
+    if (passwordAttempt === SECRET_PASSWORD) {
+      canEdit = true;
+      alert("Access granted! You can now edit the planner.");
+    } else {
+      alert("Wrong password. You are now in View-Only mode.");
+    }
+  }
+
+  // 4. Hook Into Your Planner text Boxes
+  // This grabs all text boxes on your page automatically.
+  const allInputs = document.querySelectorAll('input[type="text"]');
+
+  allInputs.forEach((input) => {
+    // Give each input field a unique tracking ID if it doesn't have one
+    if (!input.id) {
+      input.id = "slot_" + Math.random().toString(36).substr(2, 9);
+    }
+
+    // IF VIEW-ONLY: Disable typing and change background styling
+    if (!canEdit) {
+      input.disabled = true; 
+      input.style.backgroundColor = "#f5f5f5"; 
+      input.style.cursor = "not-allowed";
+    }
+
+    // A. Listen for Typing (Only syncs to database if authorized)
+    input.addEventListener('input', (e) => {
+      if (canEdit) {
+        database.ref('livePlanner/' + input.id).set(e.target.value);
+      }
+    });
+
+    // B. Live Updates (Updates EVERYONE's screen instantly when data changes in the database)
+    database.ref('livePlanner/' + input.id).on('value', (snapshot) => {
+      if (snapshot.exists()) {
+        input.value = snapshot.val();
+      }
+    });
+  });
+</script>
+  <!-- 1. Firebase System Libraries -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+
+<script>
+  // 2. PASTE YOUR CONFIGURATION KEYS HERE:
+  // Replace this whole block below with the actual keys you copied from Firebase!
+  const firebaseConfig = {
+  apiKey: "AIzaSyCVLvAaY31Zfq6me7M21ZZqoVeDm6kvEnw",
+  authDomain: "corporate-orientation-52415.firebaseapp.com",
+  databaseURL: "https://corporate-orientation-52415-default-rtdb.firebaseio.com",
+  projectId: "corporate-orientation-52415",
+  storageBucket: "corporate-orientation-52415.firebasestorage.app",
+  messagingSenderId: "731599837030",
+  appId: "1:731599837030:web:1ff24d4fde3e663cc3daa7"
+};
+  // Connect to your live database
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+
+  // 3. SET YOUR SECRET EDITOR PASSWORD HERE
+  // Change "Secret123" to the actual password you want your 1-2 editors to type.
+  const SECRET_PASSWORD = "Planner@547"; 
+
+  // Ask the user if they are an editor or a viewer
+  let canEdit = false;
+  const choice = confirm("Do you want to edit this planner? (Click Cancel for View-Only mode)");
+  
+  if (choice === true) {
+    const passwordAttempt = prompt("Enter the secret password to enable editing:");
+    if (passwordAttempt === SECRET_PASSWORD) {
+      canEdit = true;
+      alert("Access granted! You can now edit the planner.");
+    } else {
+      alert("Wrong password. You are now in View-Only mode.");
+    }
+  }
+
+  // 4. Hook Into Your Planner text Boxes
+  const allInputs = document.querySelectorAll('input[type="text"]');
+
+  allInputs.forEach((input) => {
+    if (!input.id) {
+      input.id = "slot_" + Math.random().toString(36).substr(2, 9);
+    }
+
+    if (!canEdit) {
+      input.disabled = true; 
+      input.style.backgroundColor = "#f5f5f5"; 
+      input.style.cursor = "not-allowed";
+    }
+
+    input.addEventListener('input', (e) => {
+      if (canEdit) {
+        database.ref('livePlanner/' + input.id).set(e.target.value);
+      }
+    });
+
+    database.ref('livePlanner/' + input.id).on('value', (snapshot) => {
+      if (snapshot.exists()) {
+        input.value = snapshot.val();
+      }
+    });
+  });
+</script>
 </body>
 </html>
