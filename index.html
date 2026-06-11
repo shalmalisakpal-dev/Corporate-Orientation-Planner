@@ -676,13 +676,47 @@ render();
       }
     }
 
-    // 4. Connect to all inputs safely
-    const allInputs = document.querySelectorAll('input[type="text"]');
+        // 4. UNIVERSAL SYNC SYSTEM (Finds standard text fields, editable tables, or lists)
+    const targetElements = document.querySelectorAll('input[type="text"], td, th, li, p');
 
-    allInputs.forEach((input) => {
-      if (!input.id) {
-        input.id = "slot_" + Math.random().toString(36).substr(2, 9);
+    targetElements.forEach((el, index) => {
+      if (el.tagName !== 'INPUT' && el.innerText.trim() === '') return;
+
+      const uniqueID = "planner_slot_" + index;
+
+      if (!canEdit) {
+        if (el.tagName === 'INPUT') {
+          el.disabled = true;
+        } else {
+          el.contentEditable = "false";
+        }
+        el.style.cursor = "not-allowed";
+      } else {
+        if (el.tagName !== 'INPUT') {
+          el.contentEditable = "true";
+          el.style.border = "1px dashed #4CAF50"; 
+        }
       }
+
+      const inputEvent = el.tagName === 'INPUT' ? 'input' : 'blur'; 
+      el.addEventListener(inputEvent, (e) => {
+        if (canEdit) {
+          const valueToSave = el.tagName === 'INPUT' ? e.target.value : el.innerText;
+          database.ref('livePlanner/' + uniqueID).set(valueToSave);
+        }
+      });
+
+      database.ref('livePlanner/' + uniqueID).on('value', (snapshot) => {
+        if (snapshot.exists()) {
+          if (el.tagName === 'INPUT') {
+            el.value = snapshot.val();
+          } else {
+            el.innerText = snapshot.val();
+          }
+        }
+      });
+    });
+
 
       if (!canEdit) {
         input.disabled = true; 
