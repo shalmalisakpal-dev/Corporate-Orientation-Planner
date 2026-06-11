@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Corporate Orientation Planner 2026</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#F4F3FF;padding:1.5rem;min-width:900px}
+.top-bar{background:#534AB7;border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top-bar h1{font-size:18px;font-weight:600;color:#EEEDFE}
+.top-bar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;color:#AFA9EC;background:#3C3489;padding:5px 12px;border-radius:20px}
+.top-btn{font-size:12px;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-family:Arial,sans-serif;font-weight:600;display:flex;align-items:center;gap:5px}
+.btn-save{background:#1D9E75;color:white}
+.btn-save:hover{background:#0F6E56}
+.btn-load{background:#378ADD;color:white}
+.btn-load:hover{background:#185FA5}
+.month-block{margin-bottom:2rem;border-radius:14px;overflow:hidden;border:1.5px solid #ccc;background:white;page-break-inside:avoid}
+.color-strip{height:5px}
+.month-header{padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.month-left{display:flex;align-items:center;gap:10px}
+.month-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.month-name{font-size:16px;font-weight:600}
+.month-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.week-badge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:600}
+.delete-month-btn{background:#FCEBEB;border:1px solid #F09595;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px;color:#A32D2D;font-family:Arial,sans-serif;display:flex;align-items:center;gap:4px}
+.delete-month-btn:hover{background:#F7C1C1}
+.week-picker-bar{padding:0.75rem 1.25rem;border-top:1px solid #eee;border-bottom:1px solid #eee;background:#fafafa;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wp-label{font-size:12px;font-weight:600}
+.wp-input{font-size:13px;border:1.5px solid #AFA9EC;border-radius:8px;padding:5px 10px;background:white;color:#26215C;font-family:Arial,sans-serif;width:72px;outline:none}
+.set-btn{font-size:12px;color:white;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-family:Arial,sans-serif;font-weight:600}
+.hint{font-size:11px;color:#888780}
+.section-label{font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:8px 1.25rem 4px;color:#888780;background:#fafafa;border-bottom:1px solid #eee}
+.days-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.extra-days-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.day-col{border-right:1px solid #eee;position:relative;min-width:0}
+.day-col:last-child{border-right:none}
+.extra-col-wrap{border-right:1px solid #eee;position:relative;min-width:0}
+.extra-col-wrap:last-child{border-right:none}
+.empty-cell{background:#fafafa;min-width:0}
+.day-header{padding:10px 8px 8px;text-align:center;border-bottom:1px solid #eee;position:relative}
+.day-name{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+.day-num{font-size:22px;font-weight:600;margin-top:2px}
+.day-del-btn{position:absolute;top:5px;right:5px;background:rgba(255,255,255,0.9);border:1px solid #F09595;border-radius:6px;cursor:pointer;color:#E24B4A;font-size:11px;padding:2px 5px;line-height:1}
+.day-del-btn:hover{background:#FCEBEB}
+.slots-area{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:140px}
+.slot-card{border-radius:8px;padding:8px 10px;border:1px solid transparent;display:flex;flex-direction:column;justify-content:space-between;min-height:72px}
+.slot-time-row{display:flex;align-items:center;gap:4px}
+.time-input{font-size:11px;font-weight:600;border:none;background:transparent;outline:none;font-family:Arial,sans-serif;width:66px;padding:2px 4px;border-radius:5px;cursor:pointer}
+.time-input:hover{background:rgba(0,0,0,0.06)}
+.time-input:focus{background:white;border:1px solid #7F77DD;cursor:text}
+.time-sep{font-size:10px;color:#888780}
+.dept-input{border:none;background:transparent;font-size:15px;font-weight:600;font-family:Arial,sans-serif;width:100%;outline:none;color:#26215C;min-height:22px;cursor:text;word-break:break-word;margin-top:auto;padding-top:8px}
+.dept-input:focus{border-bottom:1.5px solid #7F77DD}
+.slot-actions{display:flex;justify-content:flex-end;margin-top:2px}
+.del-slot-btn{font-size:10px;background:none;border:none;cursor:pointer;color:#ccc;padding:2px 4px;border-radius:4px}
+.del-slot-btn:hover{color:#E24B4A;background:#FCEBEB}
+.add-slot{font-size:11px;color:#7F77DD;background:none;border:1px dashed #AFA9EC;border-radius:8px;padding:5px;cursor:pointer;width:100%;text-align:center;margin-top:2px;font-family:Arial,sans-serif}
+.add-slot:hover{background:#EEEDFE;border-color:#534AB7}
+.day-confirm-overlay{position:absolute;inset:0;background:rgba(252,235,235,0.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:2;padding:10px;text-align:center}
+.day-confirm-overlay p{font-size:12px;color:#791F1F;font-weight:600;line-height:1.4}
+.day-confirm-btns{display:flex;gap:6px}
+.day-yes{background:#E24B4A;color:white;border:none;border-radius:7px;padding:5px 12px;cursor:pointer;font-size:11px;font-family:Arial,sans-serif;font-weight:600}
+.day-no{background:white;color:#5F5E5A;border:1px solid #ccc;border-radius:7px;padding:5px 12px;cursor:pointer;font-size:11px;font-family:Arial,sans-serif}
+.add-extra-day-row{padding:10px 1.25rem;background:#fafafa;border-top:1px solid #eee;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.extra-day-input{font-size:12px;border:1.5px solid #AFA9EC;border-radius:8px;padding:5px 10px;background:white;color:#26215C;font-family:Arial,sans-serif;width:80px;outline:none}
+.attendees-bar{padding:10px 1.25rem;background:#fafafa;border-top:1px solid #eee;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.attendees-label{font-size:12px;font-weight:600;color:#534AB7}
+.attendees-input{font-size:13px;border:1.5px solid #AFA9EC;border-radius:8px;padding:5px 10px;background:white;color:#26215C;font-family:Arial,sans-serif;width:80px;outline:none;text-align:center}
+.attendees-note{font-size:12px;border:1.5px solid #AFA9EC;border-radius:8px;padding:5px 10px;background:white;color:#26215C;font-family:Arial,sans-serif;width:280px;outline:none}
+.download-bar{padding:10px 1.25rem;background:#EEEDFE;border-top:1px solid #CECBF6;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dl-btn{font-size:12px;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-family:Arial,sans-serif;font-weight:600;display:flex;align-items:center;gap:5px}
+.dl-pdf{background:#534AB7;color:white}
+.dl-pdf:hover{background:#3C3489}
+.dl-jpg{background:#1D9E75;color:white}
+.dl-jpg:hover{background:#0F6E56}
+.confirm-bar{display:flex;align-items:center;gap:10px;padding:10px 1.25rem;background:#FCEBEB;border-top:1px solid #F09595;flex-wrap:wrap}
+.confirm-bar span{font-size:13px;color:#791F1F;font-weight:600}
+.confirm-yes{background:#E24B4A;color:white;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:12px;font-family:Arial,sans-serif;font-weight:600}
+.confirm-no{background:white;color:#5F5E5A;border:1px solid #ccc;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:12px;font-family:Arial,sans-serif}
+.no-week{padding:2rem;text-align:center;font-size:13px;color:#888780;background:#fafafa}
+.add-month-wrap{text-align:center;padding:0.5rem 0 1.5rem}
+.add-month-btn{font-size:13px;border:2px dashed #AFA9EC;background:#EEEDFE;border-radius:12px;padding:12px 32px;cursor:pointer;color:#534AB7;font-weight:600;font-family:Arial,sans-serif}
+.add-month-btn:hover{background:#CECBF6;border-color:#7F77DD}
+.edit-hint{font-size:10px;color:#aaa;text-align:center;padding:2px 0 4px;font-style:italic}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1D9E75;color:white;padding:10px 24px;border-radius:10px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;font-family:Arial,sans-serif}
+.toast.show{opacity:1}
+@media print{
+  @page{size:landscape;margin:8mm}
+  html,body{background:white!important;padding:0!important;margin:0!important;min-width:unset!important;height:auto!important}
+  .top-bar,.add-month-wrap,.week-picker-bar,.add-extra-day-row,.download-bar,.delete-month-btn,.day-del-btn,.del-slot-btn,.add-slot,.attendees-bar button,.confirm-bar,.edit-hint{display:none!important}
+  .month-block{border-radius:0!important;margin:0!important;border:1px solid #ccc!important;page-break-inside:avoid;break-inside:avoid;page-break-after:avoid;break-after:avoid}
+  .month-block.print-target-hidden{display:none!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="top-bar">
+  <div>
+    <h1>&#128197; Corporate Orientation Planner</h1>
+    <div style="font-size:12px;color:#AFA9EC;margin-top:4px">Calendar-synced &middot; Editable slots &middot; Save &amp; Load &middot; Download PDF/JPG &middot; 2026</div>
+  </div>
+  <div class="top-bar-right">
+    <span class="badge">2026</span>
+    <button class="top-btn btn-save" onclick="saveData()">&#128190; Save progress</button>
+    <button class="top-btn btn-load" onclick="loadData()">&#128194; Load saved</button>
+    <input type="file" id="fileInput" accept=".json" style="display:none" onchange="loadFromFile(event)"/>
+  </div>
+</div>
+
+<div id="months"></div>
+<div class="add-month-wrap">
+  <button class="add-month-btn" onclick="addMonth()">+ Add next month</button>
+</div>
+
+<script>
+const MNAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WDAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const THEMES=[
+  {bg:'#E6F1FB',hbg:'#B5D4F4',accent:'#185FA5',text:'#0C447C',icon:'#378ADD',strip:'#85B7EB'},
+  {bg:'#FBEAF0',hbg:'#F4C0D1',accent:'#993556',text:'#72243E',icon:'#D4537E',strip:'#ED93B1'},
+  {bg:'#EAF3DE',hbg:'#C0DD97',accent:'#3B6D11',text:'#27500A',icon:'#639922',strip:'#97C459'},
+  {bg:'#FAEEDA',hbg:'#FAC775',accent:'#854F0B',text:'#633806',icon:'#BA7517',strip:'#EF9F27'},
+  {bg:'#FAECE7',hbg:'#F5C4B3',accent:'#993C1D',text:'#712B13',icon:'#D85A30',strip:'#F0997B'},
+  {bg:'#EEEDFE',hbg:'#CECBF6',accent:'#534AB7',text:'#3C3489',icon:'#7F77DD',strip:'#AFA9EC'},
+  {bg:'#E1F5EE',hbg:'#9FE1CB',accent:'#0F6E56',text:'#085041',icon:'#1D9E75',strip:'#5DCAA5'},
+  {bg:'#FCEBEB',hbg:'#F7C1C1',accent:'#A32D2D',text:'#791F1F',icon:'#E24B4A',strip:'#F09595'},
+  {bg:'#F1EFE8',hbg:'#D3D1C7',accent:'#5F5E5A',text:'#444441',icon:'#888780',strip:'#B4B2A9'},
+  {bg:'#E6F1FB',hbg:'#B5D4F4',accent:'#185FA5',text:'#0C447C',icon:'#378ADD',strip:'#85B7EB'},
+  {bg:'#FBEAF0',hbg:'#F4C0D1',accent:'#993556',text:'#72243E',icon:'#D4537E',strip:'#ED93B1'},
+  {bg:'#EAF3DE',hbg:'#C0DD97',accent:'#3B6D11',text:'#27500A',icon:'#639922',strip:'#97C459'},
+];
+const SLOT_COLORS=[
+  {bg:'#E6F1FB',border:'#85B7EB',time:'#185FA5'},
+  {bg:'#EAF3DE',border:'#97C459',time:'#3B6D11'},
+  {bg:'#FAEEDA',border:'#EF9F27',time:'#854F0B'},
+  {bg:'#FBEAF0',border:'#ED93B1',time:'#993556'},
+  {bg:'#E1F5EE',border:'#5DCAA5',time:'#0F6E56'},
+];
+
+let months=[];
+let confirmingDeleteMonth=null;
+let confirmingDeleteDay=null;
+
+function getDaysInMonth(y,m){return new Date(y,m+1,0).getDate()}
+function getRealDay(y,m,d){return new Date(y,m,d).getDay()}
+function makeSlot(s,e){return{start:s,end:e,dept:''}}
+function makeDay(dateNum,y,mIdx){return{dateNum,dayName:WDAYS[getRealDay(y,mIdx,dateNum)],slots:[makeSlot('12:00 PM','12:30 PM'),makeSlot('12:45 PM','01:15 PM'),makeSlot('2:00 PM','02:30 PM'),makeSlot('3:00 PM','3:30 PM')]}}
+function newMonth(y,mIdx){return{year:y,mIdx,weekStart:null,allDays:[],newExtraDate:'',attendees:'',attendeeNote:''}}
+
+function showToast(msg,color='#1D9E75'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.background=color;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function saveData(){
+  const data=JSON.stringify({version:2,months},null,2);
+  const blob=new Blob([data],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='orientation_planner_2026.json';
+  a.click();
+  showToast('&#128190; Saved! Keep this .json file to reload later.');
+}
+
+function loadData(){document.getElementById('fileInput').click()}
+
+function loadFromFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(data.months){months=data.months;confirmingDeleteMonth=null;confirmingDeleteDay=null;render();showToast('&#128194; Loaded successfully!');}
+      else{showToast('Invalid file format','#E24B4A');}
+    }catch(err){showToast('Could not read file','#E24B4A');}
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+function addMonth(){
+  if(!months.length){months.push(newMonth(2026,5));}
+  else{const l=months[months.length-1];let nm=l.mIdx+1,ny=l.year;if(nm>11){nm=0;ny++}months.push(newMonth(ny,nm));}
+  render();
+}
+
+function askDeleteMonth(i){confirmingDeleteMonth=i;confirmingDeleteDay=null;render()}
+function cancelDeleteMonth(){confirmingDeleteMonth=null;render()}
+function confirmDeleteMonth(i){months.splice(i,1);confirmingDeleteMonth=null;render()}
+
+function askDeleteDay(mi,dn){confirmingDeleteDay={mi,dn};confirmingDeleteMonth=null;render()}
+function cancelDeleteDay(){confirmingDeleteDay=null;render()}
+function confirmDeleteDay(){
+  if(!confirmingDeleteDay)return;
+  const{mi,dn}=confirmingDeleteDay;
+  months[mi].allDays=months[mi].allDays.filter(d=>d.dateNum!==dn);
+  confirmingDeleteDay=null;render();
+}
+
+function setWeek(i){
+  const m=months[i];
+  const el=document.getElementById('ws-'+i);
+  const v=parseInt(el.value);
+  const d=getDaysInMonth(m.year,m.mIdx);
+  if(isNaN(v)||v<1||v>d-4){el.style.borderColor='#E24B4A';return}
+  el.style.borderColor='';
+  m.weekStart=v;
+  // Keep existing allDays that are not in the new week range, add new week days
+  const weekDates=[v,v+1,v+2,v+3,v+4];
+  const existing=m.allDays.filter(d=>!weekDates.includes(d.dateNum));
+  const newWeekDays=weekDates.map(dn=>m.allDays.find(d=>d.dateNum===dn)||makeDay(dn,m.year,m.mIdx));
+  // Main days first, then extra days sorted
+  const extraDays=existing.filter(d=>!weekDates.includes(d.dateNum));
+  m.allDays=[...newWeekDays,...extraDays].sort((a,b)=>{
+    const inWeekA=weekDates.includes(a.dateNum);
+    const inWeekB=weekDates.includes(b.dateNum);
+    if(inWeekA&&!inWeekB)return-1;
+    if(!inWeekA&&inWeekB)return 1;
+    return a.dateNum-b.dateNum;
+  });
+  render();
+}
+
+function updateStart(mi,dn,si,val){const idx=months[mi].allDays.findIndex(d=>d.dateNum===dn);if(idx>=0)months[mi].allDays[idx].slots[si].start=val}
+function updateEnd(mi,dn,si,val){const idx=months[mi].allDays.findIndex(d=>d.dateNum===dn);if(idx>=0)months[mi].allDays[idx].slots[si].end=val}
+function updateDept(mi,dn,si,val){const idx=months[mi].allDays.findIndex(d=>d.dateNum===dn);if(idx>=0)months[mi].allDays[idx].slots[si].dept=val}
+function handleDeptKey(e,safeId){
+  if(e.ctrlKey&&e.key.toLowerCase()==='h'){
+    e.preventDefault();
+    const sel=window.getSelection();
+    if(sel&&sel.toString().length>0) document.execCommand('hiliteColor',false,'#FFF176');
+  }
+}
+function deleteSlot(mi,dn,si){const idx=months[mi].allDays.findIndex(d=>d.dateNum===dn);if(idx>=0){months[mi].allDays[idx].slots.splice(si,1);render();}}
+function addSlot(mi,dn){const idx=months[mi].allDays.findIndex(d=>d.dateNum===dn);if(idx>=0){months[mi].allDays[idx].slots.push(makeSlot('',''));render();}}
+function updateExtraDate(mi,val){months[mi].newExtraDate=val}
+function updateAttendees(mi,val){months[mi].attendees=val}
+function updateAttendeeNote(mi,val){months[mi].attendeeNote=val}
+
+function addExtraDay(mi){
+  const m=months[mi];
+  const v=parseInt(m.newExtraDate);
+  const maxD=getDaysInMonth(m.year,m.mIdx);
+  if(isNaN(v)||v<1||v>maxD){const el=document.getElementById('ed-'+mi);if(el)el.style.borderColor='#E24B4A';return;}
+  if(m.allDays.find(d=>d.dateNum===v)){alert('That date is already added.');return;}
+  m.allDays.push(makeDay(v,m.year,m.mIdx));
+  // Re-sort: week days first then extras by date
+  const ws=m.weekStart;
+  const weekDates=ws?[ws,ws+1,ws+2,ws+3,ws+4]:[];
+  m.allDays.sort((a,b)=>{
+    const inWeekA=weekDates.includes(a.dateNum);
+    const inWeekB=weekDates.includes(b.dateNum);
+    if(inWeekA&&!inWeekB)return-1;
+    if(!inWeekA&&inWeekB)return 1;
+    return a.dateNum-b.dateNum;
+  });
+  m.newExtraDate='';render();
+}
+
+function downloadPDF(mi){
+  document.querySelectorAll('.month-block').forEach((el,idx)=>{
+    if(idx!==mi) el.classList.add('print-target-hidden');
+  });
+  document.querySelector('.add-month-wrap').style.display='none';
+  showToast('In the print dialog → More settings → uncheck Headers and footers','#534AB7');
+  setTimeout(()=>{
+    window.print();
+    document.querySelectorAll('.month-block').forEach(el=>el.classList.remove('print-target-hidden'));
+    document.querySelector('.add-month-wrap').style.display='';
+  },1800);
+}
+
+function hexToARGB(hex){return 'FF'+hex.replace('#','');}
+
+function downloadXLS(mi){
+  const m=months[mi];
+  const th=THEMES[m.mIdx];
+  const wb=XLSX.utils.book_new();
+
+  // Sort days: main week first, then extras
+  const ws2=m.weekStart;
+  const weekDates=ws2?[ws2,ws2+1,ws2+2,ws2+3,ws2+4]:[];
+  const days=[...m.allDays].sort((a,b)=>{
+    const iA=weekDates.includes(a.dateNum),iB=weekDates.includes(b.dateNum);
+    if(iA&&!iB)return -1;if(!iA&&iB)return 1;return a.dateNum-b.dateNum;
+  });
+
+  const ws={};
+  const merges=[];
+  const numDays=days.length||1;
+
+  // Helper: set cell with full style
+  function setCell(r,c,v,style){
+    const addr=XLSX.utils.encode_cell({r,c});
+    ws[addr]={v,t:'s',s:style};
+  }
+
+  // ── Row 0: Title bar spanning all day columns ──
+  const titleStyle={
+    font:{bold:true,sz:14,color:{rgb:hexToARGB(th.text)}},
+    fill:{fgColor:{rgb:hexToARGB(th.hbg)}},
+    alignment:{horizontal:'left',vertical:'center',indent:1},
+    border:{bottom:{style:'medium',color:{rgb:hexToARGB(th.strip)}}}
+  };
+  setCell(0,0,`📅  ${MNAMES[m.mIdx]} ${m.year} — Orientation Schedule`,titleStyle);
+  for(let c=1;c<numDays;c++) setCell(0,c,'',titleStyle);
+  merges.push({s:{r:0,c:0},e:{r:0,c:numDays-1}});
+
+  // ── Row 1: Attendees + notes ──
+  const metaStyle={
+    font:{sz:10,italic:true,color:{rgb:'FF555555'}},
+    fill:{fgColor:{rgb:hexToARGB(th.bg)}},
+    alignment:{horizontal:'left',vertical:'center',indent:1}
+  };
+  const attendeesText=`👥 Attendees: ${m.attendees||'—'}     📝 ${m.attendeeNote||'—'}`;
+  setCell(1,0,attendeesText,metaStyle);
+  for(let c=1;c<numDays;c++) setCell(1,c,'',metaStyle);
+  merges.push({s:{r:1,c:0},e:{r:1,c:numDays-1}});
+
+  // ── Row 2: Spacer ──
+  for(let c=0;c<numDays;c++) setCell(2,c,'',{fill:{fgColor:{rgb:hexToARGB(th.strip)}},font:{sz:4}});
+
+  // ── Row 3: Day headers ──
+  days.forEach((d,ci)=>{
+    const isMain=weekDates.includes(d.dateNum);
+    const hdrStyle={
+      font:{bold:true,sz:12,color:{rgb:hexToARGB(isMain?th.text:'FF444441')}},
+      fill:{fgColor:{rgb:hexToARGB(isMain?th.hbg:'FFD3D1C7')}},
+      alignment:{horizontal:'center',vertical:'center'},
+      border:{
+        bottom:{style:'medium',color:{rgb:hexToARGB(th.strip)}},
+        right:{style:'thin',color:{rgb:'FFCCCCCC'}}
+      }
+    };
+    setCell(3,ci,`${d.dayName}  ${d.dateNum}`,hdrStyle);
+  });
+
+  // ── Rows 4+: Slots — 3 rows per slot (time, dept, spacer) ──
+  const maxSlots=Math.max(...days.map(d=>d.slots.length),0);
+
+  for(let si=0;si<maxSlots;si++){
+    const sc=SLOT_COLORS[si%SLOT_COLORS.length];
+    const timeRow=4+(si*3);
+    const deptRow=5+(si*3);
+    const gapRow =6+(si*3);
+
+    days.forEach((d,ci)=>{
+      const s=d.slots[si];
+
+      const timeStyle={
+        font:{bold:true,sz:10,color:{rgb:hexToARGB(sc.time)}},
+        fill:{fgColor:{rgb:hexToARGB(sc.bg)}},
+        alignment:{horizontal:'center',vertical:'center'},
+        border:{
+          top:{style:'thin',color:{rgb:hexToARGB(sc.border)}},
+          left:{style:'thin',color:{rgb:hexToARGB(sc.border)}},
+          right:{style:'thin',color:{rgb:hexToARGB(sc.border)}}
+        }
+      };
+      const deptStyle={
+        font:{sz:11,color:{rgb:'FF26215C'}},
+        fill:{fgColor:{rgb:hexToARGB(sc.bg)}},
+        alignment:{horizontal:'center',vertical:'center',wrapText:true},
+        border:{
+          bottom:{style:'thin',color:{rgb:hexToARGB(sc.border)}},
+          left:{style:'thin',color:{rgb:hexToARGB(sc.border)}},
+          right:{style:'thin',color:{rgb:hexToARGB(sc.border)}}
+        }
+      };
+      const gapStyle={
+        fill:{fgColor:{rgb:'FFFFFFFF'}},
+        font:{sz:5}
+      };
+
+      setCell(timeRow,ci,s?`${s.start||''}  →  ${s.end||''}` :'',timeStyle);
+      setCell(deptRow,ci,s?(s.dept||'Department name...'):'',deptStyle);
+      setCell(gapRow, ci,'',gapStyle);
+    });
+  }
+
+  // ── Row after slots: Thin footer ──
+  const footerRow=4+(maxSlots*3);
+  const footerStyle={
+    font:{sz:9,italic:true,color:{rgb:'FF888780'}},
+    fill:{fgColor:{rgb:hexToARGB(th.bg)}},
+    alignment:{horizontal:'left',vertical:'center',indent:1}
+  };
+  setCell(footerRow,0,`Generated from Corporate Orientation Planner 2026`,footerStyle);
+  for(let c=1;c<numDays;c++) setCell(footerRow,c,'',footerStyle);
+  merges.push({s:{r:footerRow,c:0},e:{r:footerRow,c:numDays-1}});
+
+  // ── Sheet dimensions ──
+  ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:footerRow,c:numDays-1}});
+  ws['!merges']=merges;
+  ws['!cols']=days.map(()=>({wch:24}));
+  ws['!rows']=[
+    {hpt:28},  // title
+    {hpt:18},  // meta
+    {hpt:4},   // strip
+    {hpt:30},  // day headers
+    ...Array(maxSlots*3).fill(null).map((_,i)=>({hpt:i%3===1?22:i%3===0?16:5})),
+    {hpt:16}   // footer
+  ];
+
+  XLSX.utils.book_append_sheet(wb,ws,MNAMES[m.mIdx].slice(0,31));
+  XLSX.writeFile(wb,`orientation_${MNAMES[m.mIdx]}_2026.xlsx`);
+  showToast('Excel downloaded!');
+}
+
+function renderDayCol(day,mi,isMainWeek,th){
+  const isDayConfirming=confirmingDeleteDay&&confirmingDeleteDay.mi===mi&&confirmingDeleteDay.dn===day.dateNum;
+  const confirmOverlay=isDayConfirming?`<div class="day-confirm-overlay">
+    <p>Delete ${day.dayName} ${day.dateNum}?<br>All slots will be lost.</p>
+    <div class="day-confirm-btns">
+      <button class="day-yes" onclick="confirmDeleteDay()">Delete</button>
+      <button class="day-no" onclick="cancelDeleteDay()">Cancel</button>
+    </div>
+  </div>`:'';
+
+  let sHTML=day.slots.map((s,si)=>{
+    const sc=SLOT_COLORS[si%SLOT_COLORS.length];
+    const safeId=`dept-${mi}-${day.dateNum}-${si}`;
+    const deptVal=s.dept||'';
+    return `<div class="slot-card" style="background:${sc.bg};border-color:${sc.border}">
+      <div class="slot-time-row">
+        <input class="time-input" style="color:${sc.time}" value="${s.start}" placeholder="Start" oninput="updateStart(${mi},${day.dateNum},${si},this.value)"/>
+        <span class="time-sep">&rarr;</span>
+        <input class="time-input" style="color:${sc.time}" value="${s.end}" placeholder="End" oninput="updateEnd(${mi},${day.dateNum},${si},this.value)"/>
+      </div>
+      <div class="dept-input" id="${safeId}" contenteditable="true"
+        oninput="updateDept(${mi},${day.dateNum},${si},document.getElementById('${safeId}').innerHTML)"
+        onkeydown="handleDeptKey(event,'${safeId}')"
+      >${deptVal}</div>
+      <div class="slot-actions"><button class="del-slot-btn" onclick="deleteSlot(${mi},${day.dateNum},${si})" title="Remove slot">&#128465;</button></div>
+    </div>`;
+  }).join('');
+
+  const hdrBg=isDayConfirming?'#F7C1C1':isMainWeek?th.hbg:'#F1EFE8';
+  const nameColor=isDayConfirming?'#A32D2D':isMainWeek?th.accent:'#5F5E5A';
+  const numColor=isDayConfirming?'#791F1F':isMainWeek?th.text:'#444441';
+  const extraTag=!isMainWeek?`<div style="font-size:9px;color:#888780;margin-top:1px">extra day</div>`:'';
+
+  return `<div class="${isMainWeek?'day-col':'extra-col-wrap'}" style="background:${isDayConfirming?'#FCEBEB':'white'}">
+    <div class="day-header" style="background:${hdrBg}">
+      <div class="day-name" style="color:${nameColor}">${day.dayName}</div>
+      <div class="day-num" style="color:${numColor}">${day.dateNum}</div>
+      ${extraTag}
+      <button class="day-del-btn" onclick="askDeleteDay(${mi},${day.dateNum})" title="Delete day">&#128465;</button>
+    </div>
+    <div class="slots-area">
+      <div class="edit-hint">click time to edit</div>
+      ${sHTML}
+      <button class="add-slot" onclick="addSlot(${mi},${day.dateNum})">+ add slot</button>
+    </div>
+    ${confirmOverlay}
+  </div>`;
+}
+
+function renderMonth(m,i){
+  const th=THEMES[m.mIdx];
+  const d=getDaysInMonth(m.year,m.mIdx);
+  const isConfirmingMonth=confirmingDeleteMonth===i;
+  const ws=m.weekStart;
+  const weekDates=ws?[ws,ws+1,ws+2,ws+3,ws+4]:[];
+
+  let gridHTML='';
+  if(ws!==null){
+    // Flatten all days into one row flow of 5 columns each
+    const mainDays=m.allDays.filter(d=>weekDates.includes(d.dateNum));
+    const extraDays=m.allDays.filter(d=>!weekDates.includes(d.dateNum));
+
+    // Merge: fill main row gaps with extra days so they flow into empty spots
+    const allOrdered=[...m.allDays].sort((a,b)=>{
+      const inA=weekDates.includes(a.dateNum);const inB=weekDates.includes(b.dateNum);
+      if(inA&&!inB)return-1;if(!inA&&inB)return 1;return a.dateNum-b.dateNum;
+    });
+
+    // Build rows of 5
+    const rows=[];
+    for(let r=0;r<allOrdered.length;r+=5){
+      const chunk=allOrdered.slice(r,r+5);
+      const isFirstRow=r===0;
+      const cols=chunk.map(day=>renderDayCol(day,i,weekDates.includes(day.dateNum),th)).join('');
+      const empties=chunk.length<5?Array(5-chunk.length).fill(`<div class="empty-cell"></div>`).join(''):'';
+      rows.push(`<div class="${isFirstRow?'days-grid':'extra-days-grid'}">${cols}${empties}</div>`);
+    }
+
+    // Label extra section if needed
+    const hasExtras=extraDays.length>0;
+    if(hasExtras){
+      const firstRowDays=allOrdered.slice(0,5);
+      const hasExtraInFirstRow=firstRowDays.some(d=>!weekDates.includes(d.dateNum));
+      if(allOrdered.length>5||hasExtraInFirstRow){
+        gridHTML=rows[0]+(rows.length>1?`<div class="section-label">&#128197; Extra / overflow days</div>${rows.slice(1).join('')}`:'');
+      } else {
+        gridHTML=rows.join('');
+      }
+    } else {
+      gridHTML=rows.join('');
+    }
+  }
+
+  const weekDayNames=ws!==null?m.allDays.filter(d=>weekDates.includes(d.dateNum)).map(d=>`${d.dayName} ${d.dateNum}`).join(' &middot; '):'';
+  const confirmBar=isConfirmingMonth?`<div class="confirm-bar">
+    <span>&#9888; Delete ${MNAMES[m.mIdx]} ${m.year}? All data will be lost.</span>
+    <button class="confirm-yes" onclick="confirmDeleteMonth(${i})">Yes, delete</button>
+    <button class="confirm-no" onclick="cancelDeleteMonth()">Cancel</button>
+  </div>`:'';
+
+  return `<div class="month-block" id="month-block-${i}" style="border-color:${isConfirmingMonth?'#E24B4A':th.strip}">
+    <div class="color-strip" style="background:${isConfirmingMonth?'#E24B4A':th.strip}"></div>
+    <div class="month-header" style="background:${isConfirmingMonth?'#FCEBEB':th.bg}">
+      <div class="month-left">
+        <div class="month-icon" style="background:${th.hbg};font-size:18px">&#128197;</div>
+        <div>
+          <div class="month-name" style="color:${isConfirmingMonth?'#791F1F':th.text}">${MNAMES[m.mIdx]} ${m.year}</div>
+          <div style="font-size:11px;color:${isConfirmingMonth?'#A32D2D':th.accent};margin-top:1px">${ws!==null?weekDayNames:d+' days in month'}</div>
+        </div>
+      </div>
+      <div class="month-right">
+        ${ws!==null?`<span class="week-badge" style="background:${th.accent};color:${th.bg}">${ws}&ndash;${ws+4} ${MNAMES[m.mIdx]}</span>`:`<span class="week-badge" style="background:${th.hbg};color:${th.accent}">No week set</span>`}
+        ${!isConfirmingMonth?`<button class="delete-month-btn" onclick="askDeleteMonth(${i})">&#128465; Delete month</button>`:''}
+      </div>
+    </div>
+    ${confirmBar}
+    <div class="week-picker-bar">
+      <span class="wp-label" style="color:${th.accent}">&#128197; Orientation starts on:</span>
+      <input class="wp-input" type="number" id="ws-${i}" min="1" max="${d-4}" placeholder="e.g. 15" value="${ws||''}" style="border-color:${th.strip}"/>
+      <span class="hint">(1&ndash;${d-4}, picks Mon&ndash;Fri)</span>
+      <button class="set-btn" onclick="setWeek(${i})" style="background:${th.accent}">Set week</button>
+    </div>
+    ${ws!==null?`
+      ${gridHTML}
+      <div class="add-extra-day-row">
+        <span style="font-size:12px;color:#534AB7;font-weight:600">&#128197; Add overflow day:</span>
+        <input class="extra-day-input" type="number" id="ed-${i}" min="1" max="${d}" placeholder="Date" value="${m.newExtraDate||''}" oninput="updateExtraDate(${i},this.value)"/>
+        <button class="set-btn" style="background:#534AB7" onclick="addExtraDay(${i})">Add day</button>
+        <span class="hint">for staff unavailable during main week</span>
+      </div>
+      <div class="attendees-bar">
+        <span class="attendees-label">&#128101; Total attendees for ${MNAMES[m.mIdx]}:</span>
+        <input class="attendees-input" type="number" min="0" placeholder="0" value="${m.attendees||''}" oninput="updateAttendees(${i},this.value)"/>
+        <span class="attendees-label" style="margin-left:8px">Notes:</span>
+        <input class="attendees-note" type="text" placeholder="e.g. 3 depts confirmed, 2 TBC..." value="${m.attendeeNote||''}" oninput="updateAttendeeNote(${i},this.value)"/>
+      </div>
+      <div class="download-bar">
+        <span style="font-size:12px;font-weight:600;color:#534AB7">&#8595; Download ${MNAMES[m.mIdx]} schedule:</span>
+        <button class="dl-btn dl-pdf" onclick="downloadPDF(${i})">&#128209; Print / Save PDF</button>
+        <button class="dl-btn dl-jpg" onclick="downloadXLS(${i})">&#128202; Download Excel</button>
+      </div>`
+    :`<div class="no-week">&#128197; Enter a start date above to reveal the orientation week</div>`}
+  </div>`;
+}
+
+function render(){
+  document.getElementById('months').innerHTML=months.map((m,i)=>renderMonth(m,i)).join('');
+}
+
+months.push(newMonth(2026,5));
+months.push(newMonth(2026,6));
+render();
+</script>
+</body>
+</html>
